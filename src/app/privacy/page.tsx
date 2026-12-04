@@ -65,14 +65,16 @@ export default function Privacy() {
         <section>
           <h2 className="display text-h3 text-lamp">Cookies and tracking</h2>
           <p className="mt-3">
-            This website uses two third-party analytics services, Metricool
-            and Google Analytics, to count visits and see which pages people
-            spend time on. To do that they may set a cookie or a similar
-            identifier in your browser, and Google Analytics receives your
-            approximate location, based on your IP address, along with your
-            browser and device type. We use all of this to learn which
-            furniture people look at and when the site is busy, not to follow
-            you around the internet.
+            This website uses three third-party analytics services,
+            Metricool, Google Analytics, and Fathom Analytics, to count visits
+            and see which pages people spend time on. To do that Metricool
+            and Google Analytics may set a cookie or a similar identifier in
+            your browser, and Google Analytics receives your approximate
+            location, based on your IP address, along with your browser and
+            device type. Fathom Analytics counts visits without setting
+            cookies. We use all of this to learn which furniture people look
+            at and when the site is busy, not to follow you around the
+            internet.
           </p>
           <p className="mt-3">
             We also count a small number of actions so we know which parts of

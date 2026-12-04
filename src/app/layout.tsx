@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { SITE_URL } from "@/lib/site";
-import { GA_MEASUREMENT_ID } from "@/lib/analytics";
+import { FATHOM_SITE_ID, GA_MEASUREMENT_ID } from "@/lib/analytics";
 import AnalyticsEvents from "@/components/AnalyticsEvents";
 import "./globals.css";
 
@@ -110,6 +110,35 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA_MEASUREMENT_ID}');`,
           }}
+        />
+
+        {/* Fathom Analytics, as the plain embed for the same reason as the
+            GA tag above: a real element in the served HTML.
+
+            Two attributes are added to Fathom's stock snippet, and both
+            are needed for the page counts to be right:
+
+            data-spa="auto" makes it count every page of a visit. Moving
+            between pages here is a client-side history change, not a page
+            load, and without this only the first page is counted.
+
+            data-canonical="false" makes it record the address bar rather
+            than the canonical link. At the moment the history changes, the
+            canonical link in <head> still belongs to the page being left,
+            so the default credits each page view to the previous page.
+            Every canonical here equals its own path, so nothing is lost.
+
+            `defer` keeps it off the critical path.
+
+            cdn.usefathom.com serves the script and receives the hits, and is
+            allowlisted in the Content Security Policy in next.config.ts.
+            Disclosed in /privacy. */}
+        <script
+          src="https://cdn.usefathom.com/script.js"
+          data-site={FATHOM_SITE_ID}
+          data-spa="auto"
+          data-canonical="false"
+          defer
         />
         </>}
       </head>

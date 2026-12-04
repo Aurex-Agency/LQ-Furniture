@@ -14,6 +14,7 @@ for (const url of urls) {
   assert.ok(html.includes(`rel="canonical" href="${url}"`), `Canonical: ${route}`);
   assert.ok(!html.includes('googletagmanager.com/gtag/js'), 'Preview must not send GA traffic');
   assert.ok(!html.includes('tracker.metricool.com/resources/be.js'), 'Preview must not send Metricool traffic');
+  assert.ok(!html.includes('cdn.usefathom.com/script.js'), 'Preview must not send Fathom traffic');
   for (const match of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) assert.doesNotThrow(() => JSON.parse(match[1]));
 }
 const known = await (await fetch(`${base}/contact?item=8587`)).text();
