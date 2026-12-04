@@ -15,6 +15,9 @@ declare global {
 
 export const GA_MEASUREMENT_ID = "G-DZ7R9W7GJH";
 
+// Fathom Analytics site ID. Public by design: it ships in the page's HTML.
+export const FATHOM_SITE_ID = "DVAMNOEI";
+
 // The conversions that matter for a furniture store people drive to. Calls and
 // directions are the ones the owner feels; the forms are the ones that build
 // the list.

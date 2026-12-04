@@ -2,10 +2,9 @@ import type { NextConfig } from "next";
 
 // Content Security Policy.
 //
-// Scoped to what the site actually loads. The Metricool tracker is the only
-// third party: it is injected by an inline bootstrap in the root layout and
-// then pulls tracker.metricool.com, so 'unsafe-inline' is required for
-// scripts. Next's own hydration also inlines JSON, and styles are emitted
+// Scoped to what the site actually loads. The Metricool tracker is injected
+// by an inline bootstrap in the root layout and then pulls
+// tracker.metricool.com, so 'unsafe-inline' is required for scripts. Next's own hydration also inlines JSON, and styles are emitted
 // inline by Tailwind, so 'unsafe-inline' is required for styles too.
 //
 // Stated honestly: with 'unsafe-inline' present, this CSP is a defence in
@@ -15,13 +14,17 @@ import type { NextConfig } from "next";
 // googletagmanager.com serves gtag.js, google-analytics.com receives the
 // measurement hits, and regional endpoints such as region1.google-analytics.com
 // receive them for some visitors. Wildcards cover the regional variants.
+//
+// Fathom uses one host for everything: cdn.usefathom.com serves script.js,
+// takes pageviews as an image request, and takes time-on-page pings through
+// sendBeacon. So it needs script-src, img-src and connect-src together.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://tracker.metricool.com https://www.googletagmanager.com",
+  "script-src 'self' 'unsafe-inline' https://tracker.metricool.com https://www.googletagmanager.com https://cdn.usefathom.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://tracker.metricool.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
+  "img-src 'self' data: blob: https://tracker.metricool.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://cdn.usefathom.com",
   "font-src 'self'",
-  "connect-src 'self' https://tracker.metricool.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "connect-src 'self' https://tracker.metricool.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cdn.usefathom.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
